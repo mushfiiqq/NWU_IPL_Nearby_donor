@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-// Import Firebase config (this will initialize Firebase)
+
 require('./config/firebase');
 
 const app = express();
@@ -18,12 +18,12 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
+
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/donors', require('./routes/donors'));
 app.use('/api/users', require('./routes/users'));
 
-// Health check
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'OK',
@@ -43,7 +43,7 @@ app.get('/', (req, res) => {
   });
 });
 
-// 404
+
 app.use((req, res) => {
   res.status(404).json({
     success: false,
@@ -51,7 +51,7 @@ app.use((req, res) => {
   });
 });
 
-// Error handler
+
 app.use((err, req, res, next) => {
   console.error('❌ Error:', err.message);
   res.status(500).json({

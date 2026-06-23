@@ -5,7 +5,7 @@ const seedDatabase = async () => {
   try {
     console.log('🔄 Seeding Firebase Database...');
     
-    // Clear existing Firestore data
+    
     const usersSnapshot = await db.collection('users').get();
     const donorsSnapshot = await db.collection('donors').get();
 
@@ -65,10 +65,10 @@ const seedDatabase = async () => {
       }
     ];
 
-    // Create users in Firebase Auth and Firestore
+    
     for (const data of donorData) {
       try {
-        // Create user in Firebase Auth
+        
         const userRecord = await auth.createUser({
           uid: data.uid,
           email: data.email,
@@ -78,11 +78,11 @@ const seedDatabase = async () => {
         console.log(`✅ Created user: ${data.email}`);
       } catch (authError) {
         console.log(`⚠️ User ${data.email} already exists or error:`, authError.message);
-        // If user exists, skip and continue
+        
         continue;
       }
 
-      // Save to Firestore
+      
       await db.collection('users').doc(data.uid).set({
         uid: data.uid,
         fullName: data.fullName,

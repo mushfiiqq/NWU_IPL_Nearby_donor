@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { auth, signOut } from '../firebase';  // ← এখানে signOut যোগ করুন
+import { auth, signOut } from '../firebase';  
 import { toast } from 'react-hot-toast';
 
 export default function Navbar() {
@@ -10,7 +10,7 @@ export default function Navbar() {
   const handleLogout = async () => {
     try {
       console.log('🔄 Logging out...');
-      await signOut(auth);  // ← signOut ব্যবহার করুন
+      await signOut(auth);  
       localStorage.removeItem('firebase_token');
       setUser(null);
       toast.success('Logged out successfully!');

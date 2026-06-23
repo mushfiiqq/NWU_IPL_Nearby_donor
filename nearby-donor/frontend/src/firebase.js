@@ -3,7 +3,7 @@ import {
   getAuth, 
   signInWithEmailAndPassword, 
   createUserWithEmailAndPassword, 
-  signOut,           // ← signOut export হচ্ছে?
+  signOut,           
   onAuthStateChanged
 } from 'firebase/auth';
 import { 
@@ -34,11 +34,11 @@ const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// সব export ঠিক আছে কিনা চেক করুন
+
 export {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  signOut,           // ← signOut export হচ্ছে
+  signOut,           
   onAuthStateChanged,
   collection,
   addDoc,

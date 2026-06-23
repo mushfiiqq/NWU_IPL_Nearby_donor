@@ -2,10 +2,10 @@ const admin = require('firebase-admin');
 const path = require('path');
 require('dotenv').config();
 
-// Initialize Firebase Admin SDK using the JSON file
+
 try {
   if (!admin.apps.length) {
-    // Load the service account key file
+    
     const serviceAccount = require('../serviceAccountKey.json');
     
     admin.initializeApp({
